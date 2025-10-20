@@ -48,15 +48,16 @@ public class UploadServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
     	
-    	   //String SAVE_PATH = "C:/Users/user/Documents/javafullstack2025/05_웹/WEB_CLOUD2/webws/imageUpload/src/main/webapp/uploads/";
-    		
-    	   String SAVE_PATH = "C:/uploads/";
-    	    
+    	  //String SAVE_PATH = "C:/Users/user/Documents/javafullstack2025/05_웹/WEB_CLOUD2/webws/imageUpload/src/main/webapp/uploads/";
+    	   String SAVE_PATH = "C:/Users/user/Documents/수업준비/2025/웹/webws/imageUpload/src/main/webapp/uploads/";
+   
     	   
-    	    
+     
+      	 //  String SAVE_PATH = "C:/uploads/";
+      	    
        // 업로드 경로 파일 확인하기 !! 
        //  String SAVE_PATH = request.getServletContext().getRealPath("/uploads");    	 
-       //  String SAVE_PATH = new File(".").getCanonicalPath() + "/uploads";
+   
 
         request.setCharacterEncoding("UTF-8"); //   한글 파일명 처리
         response.setContentType("text/html;charset=UTF-8");
@@ -79,6 +80,7 @@ public class UploadServlet extends HttpServlet {
         response.getWriter().println("  저장 경로: " + file.getAbsolutePath());
     }
 
+    
     
     
     
