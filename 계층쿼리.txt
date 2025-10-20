@@ -1,0 +1,45 @@
+
+drop table acorn;
+
+create table acorn(
+    id number(3) primary key,
+    name varchar(10) ,
+    manager_id number(3) 
+);
+
+select * from acorn;
+
+insert into acorn values(1, '우주연', null);
+insert into acorn values(2, '정지원', 1);
+insert into acorn values(3, '유승재', 1);
+insert into acorn values(4, '박두식', 1);
+insert into acorn values(5, '우동훈', 1);
+insert into acorn values(6, '최정문', 2);
+insert into acorn values(7, '김현희', 2);
+insert into acorn values(8, '이대훈', 2);
+insert into acorn values(9, '김서호', 3);
+insert into acorn values(10, '전희연', 3);
+insert into acorn values(11, '윤태민', 3);
+insert into acorn values(12, '최성원', 3);
+insert into acorn values(13, '김민희', 5);
+insert into acorn values(14, '이혜린', 5);
+insert into acorn values(15, '박성욱', 5);
+insert into acorn values(16, '손민영', 4);
+insert into acorn values(17, '이동규', 4);
+insert into acorn values(18, '이성빈', 4);
+ 
+ 
+commit;
+ 
+
+
+
+select  name,id ,   level,  lpad( '  ' ,  5 *( level -1) )  ||  name    levelname
+from acorn
+start with     manager_id is  null
+connect by prior  id  =  manager_id
+order by level;
+
+
+
+-- prior  부모의 id   = 자식의 매니저id   (순방향)
